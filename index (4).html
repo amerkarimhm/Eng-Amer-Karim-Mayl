@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميل · حاسبة ميول مواسير الصرف — Eng Amer Karim</title>
+<meta name="description" content="حاسبة ميل ماسورة الصرف: فرق المنسوب بين الغرفتين، الميل 1:n، السرعة بمعادلة مانينج، الحد الأدنى للميل حسب القطر، وتحذير السرعة البطيئة. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="ميل · حاسبة ميول مواسير الصرف — Eng Amer Karim">
+<meta property="og:description" content="احسب ميل ماسورة الصرف وفرق المنسوب والسرعة قبل ما تدفن المواسير.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Mayl/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0a1116;--bg2:#101a21;--card:#131f27;--card2:#182731;--line:#22343f;
+  --txt:#e7f0f5;--mut:#8ba1af;--blu:#4aa8ff;--blu2:#8fd0ff;--wat:#38b6c8;--amb:#f2b544;--red:#ef5f5f;--grn:#48cf8d;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 70% -10%,#132530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--blu2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(10,17,22,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--blu);color:var(--blu2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--blu2);border-color:var(--blu)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--blu2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+/* scene */
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#132430 0%,#0e1a21 55%,#0a1419 100%);overflow:hidden;box-shadow:var(--sh)}
+.rig{position:absolute;left:50%;top:0;width:340px;height:330px;transform:translateX(-50%)}
+.rig>*{position:absolute}
+.sky{left:0;right:0;top:0;height:96px;background:linear-gradient(180deg,#1b3546,#132430)}
+.ground{left:0;right:0;top:96px;bottom:0;background:
+  repeating-linear-gradient(180deg,#221c14 0 14px,#2a231a 14px 28px);
+  border-top:3px solid #3d3325}
+.ground::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:#3b3222}
+.mh{width:40px;top:112px;height:104px;background:linear-gradient(180deg,#2b3a44,#1b262e);border:1px solid #556c7a;border-radius:2px;box-shadow:inset 0 6px 10px rgba(0,0,0,.5)}
+.mh::after{content:"";position:absolute;left:-5px;right:-5px;top:-9px;height:9px;border-radius:2px;background:linear-gradient(180deg,#8aa4b2,#5f7885)}
+.mhA{right:44px}.mhB{left:44px}
+.pipe-wrap{left:70px;right:70px;top:196px;height:26px;transform-origin:right center}
+.pipe{position:absolute;left:0;right:0;top:0;height:26px;border-radius:13px;
+  background:linear-gradient(180deg,#9fb6c3,#6d8794 45%,#4a5f6b);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35)}
+.pipe::after{content:"";position:absolute;left:10px;right:10px;top:8px;height:9px;border-radius:6px;
+  background:linear-gradient(90deg,rgba(56,182,200,.25),rgba(56,182,200,.75),rgba(56,182,200,.25));opacity:.85}
+.w{position:absolute;top:9px;width:9px;height:9px;border-radius:50%;background:#8fe3ee;box-shadow:0 0 8px rgba(143,227,238,.8);animation:flow 2.2s linear infinite}
+@keyframes flow{0%{right:6px;opacity:0}12%{opacity:1}88%{opacity:1}100%{right:calc(100% - 15px);opacity:0}}
+.dim{left:70px;right:70px;top:250px;height:1px;background:repeating-linear-gradient(90deg,#6d8794 0 6px,transparent 6px 11px)}
+.dim b{position:absolute;left:50%;transform:translateX(-50%);top:-20px;font-size:.66rem;color:#a9c1cf;background:rgba(10,20,26,.85);padding:0 6px;border-radius:6px}
+.drop{position:absolute;left:0;top:0;width:1px;background:repeating-linear-gradient(180deg,#f2b544 0 5px,transparent 5px 9px)}
+.lvl{position:absolute;font-size:.62rem;color:#ffd08a;direction:ltr;background:rgba(8,18,24,.88);border:1px solid rgba(242,181,68,.35);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.cap{position:absolute;top:12px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;bottom:12px;background:rgba(74,168,255,.14);border:1px solid rgba(74,168,255,.45);color:#a9d6ff;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:ltr}
+.sbadge.warn{background:rgba(239,95,95,.15);border-color:rgba(239,95,95,.5);color:#ffb4b4}
+/* calc */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--blu);color:var(--blu2)}
+.presets button.on{background:rgba(74,168,255,.15);border-color:var(--blu);color:var(--blu2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--blu)}
+.f .val{min-width:96px;text-align:left;font-weight:700;color:var(--blu2);direction:ltr}
+.hint{font-size:.76rem;color:#71889a}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--blu2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(242,181,68,.55);background:rgba(242,181,68,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--blu);background:rgba(74,168,255,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,95,95,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(74,168,255,.14);
+  border:1px solid var(--blu);color:var(--blu2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .rig{width:300px;height:310px;transform:translateX(-50%) scale(.9);transform-origin:top center}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#table">الحد الأدنى للميل</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">صرف · ميول المواسير</div>
+        <h1>ميل — حاسبة ميول مواسير الصرف</h1>
+        <p class="lead">حدّد طول الخط وقطر الماسورة والميل، وتعرف فرق المنسوب بالسنتيمتر بين الغرفتين، ومنسوب آخر غرفة، والسرعة جوه الماسورة بمعادلة مانينج — وهل الميل كافي إن الماسورة تتنضف لوحدها ولا هتحتاج تسليك. المشهد بيتحرك مع الميل: الماسورة بتتمايل والمية بتجري أسرع أو أبطأ.</p>
+        <div class="chips">
+          <span class="chip">فرق المنسوب</span>
+          <span class="chip">الميل 1:n</span>
+          <span class="chip">سرعة مانينج</span>
+          <span class="chip">حد التنظيف الذاتي</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في الأرض لماسورة صرف مايلة بين غرفتين تفتيش">
+        <div class="rig" id="rig">
+          <div class="sky"></div>
+          <div class="ground"></div>
+          <div class="mh mhA"></div>
+          <div class="mh mhB"></div>
+          <div class="pipe-wrap" id="pw">
+            <div class="pipe" id="pipe">
+              <span class="w" style="animation-delay:0s"></span>
+              <span class="w" style="animation-delay:.45s"></span>
+              <span class="w" style="animation-delay:.9s"></span>
+              <span class="w" style="animation-delay:1.35s"></span>
+              <span class="w" style="animation-delay:1.8s"></span>
+            </div>
+          </div>
+          <div class="dim"><b id="dimTxt">٢٠ م</b></div>
+          <div class="drop" id="dropLine"></div>
+          <div class="lvl" id="lvlA" style="right:6px;top:150px">0.00</div>
+          <div class="lvl" id="lvlB" style="left:6px;top:186px">-0.20</div>
+          <div class="cap"><b>مقطع في الأرض</b>الميل مكبّر في الرسم للتوضيح</div>
+          <div class="sbadge" id="sbadge">1:100</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الخط</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="flat">صرف شقة</button>
+      <button type="button" data-p="garden">خط حديقة</button>
+      <button type="button" data-p="building">خط مبنى</button>
+      <button type="button" data-p="long">خط طويل</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="len">طول الخط بين الغرفتين (م)</label>
+        <div class="row"><input type="number" id="len" min="1" max="200" step="0.5" value="20"><span class="val" id="lenV">٢٠</span></div>
+      </div>
+      <div class="f">
+        <label for="dia">قطر الماسورة</label>
+        <select id="dia">
+          <option value="110">١١٠ مم (٤ بوصة)</option>
+          <option value="160" selected>١٦٠ مم (٦ بوصة)</option>
+          <option value="200">٢٠٠ مم (٨ بوصة)</option>
+          <option value="250">٢٥٠ مم (١٠ بوصة)</option>
+          <option value="315">٣١٥ مم (١٢ بوصة)</option>
+          <option value="400">٤٠٠ مم (١٦ بوصة)</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="slope">الميل (%)</label>
+        <div class="row"><input type="range" id="slope" min="0.2" max="6" step="0.05" value="1"><span class="val" id="slopeV">١٫٠٠٪</span></div>
+        <span class="hint">١٪ معناه سنتيمتر فرق منسوب لكل متر طول.</span>
+      </div>
+      <div class="f">
+        <label for="start">منسوب أول غرفة (م)</label>
+        <div class="row"><input type="number" id="start" min="-5" max="50" step="0.01" value="0"><span class="val" id="startV">٠٫٠٠</span></div>
+      </div>
+      <div class="f">
+        <label for="mann">خشونة الماسورة (مانينج n)</label>
+        <select id="mann">
+          <option value="0.013" selected>٠٫٠١٣ — PVC / بلاستيك</option>
+          <option value="0.015">٠٫٠١٥ — خرسانة أو حديد</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="flow">التصرف المتوقع (لتر/ثانية) — اختياري</label>
+        <div class="row"><input type="number" id="flow" min="0" max="200" step="0.5" value="6"><span class="val" id="flowV">٦٫٠</span></div>
+        <span class="hint">لو صفر، الحاسبة بتحسب السرعة على الامتلاء الكامل.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">الميل</div><div class="v" id="oRatio">—<span class="u"> 1:n</span></div></div>
+      <div class="kpi"><div class="k">فرق المنسوب</div><div class="v" id="oDrop">—<span class="u"> سم</span></div></div>
+      <div class="kpi"><div class="k">منسوب آخر غرفة</div><div class="v" id="oEnd">—<span class="u"> م</span></div></div>
+      <div class="kpi"><div class="k">السرعة</div><div class="v" id="oV">—<span class="u"> م/ث</span></div></div>
+      <div class="kpi"><div class="k">الحد الأدنى للميل</div><div class="v" id="oMin">—<span class="u"> ٪</span></div></div>
+      <div class="kpi"><div class="k">التصرف على الامتلاء</div><div class="v" id="oQ">—<span class="u"> لتر/ث</span></div></div>
+      <div class="kpi"><div class="k">نسبة التصرف للتصرف الكامل</div><div class="v" id="oFill">—<span class="u"> ٪</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على ماسورة مستديرة تتدفق بالجاذبية، ومعادلة مانينج للمواسير الممتلئة، والحد الأدنى للميل من جداول الصرف الشائعة.</div>
+  </section>
+
+  <section class="blk" id="table">
+    <h2>الحد الأدنى للميل حسب القطر</h2>
+    <p class="muted">الأرقام دي القيم الشائعة في جداول الصرف الصحي للمواسير البلاستيكية؛ الميل الأقل منها بيخلي المية تجري ببطء والرواسب تتجمع.</p>
+    <div class="panel" style="padding:6px 14px 12px">
+      <table class="dt">
+        <thead><tr><th>القطر</th><th>الحد الأدنى للميل</th><th>الميل 1:n</th><th>فرق المنسوب لكل ١٠ م</th></tr></thead>
+        <tbody>
+          <tr><td>١١٠ مم</td><td>١٫٠٪</td><td>1:100</td><td>١٠ سم</td></tr>
+          <tr><td>١٦٠ مم</td><td>٠٫٧٪</td><td>1:143</td><td>٧ سم</td></tr>
+          <tr><td>٢٠٠ مم</td><td>٠٫٥٪</td><td>1:200</td><td>٥ سم</td></tr>
+          <tr><td>٢٥٠ مم</td><td>٠٫٤٪</td><td>1:250</td><td>٤ سم</td></tr>
+          <tr><td>٣١٥ مم</td><td>٠٫٣٣٪</td><td>1:303</td><td>٣٫٣ سم</td></tr>
+          <tr><td>٤٠٠ مم</td><td>٠٫٢٥٪</td><td>1:400</td><td>٢٫٥ سم</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>طريقة الحساب</h2>
+    <ol class="steps">
+      <li>فرق المنسوب = الطول × الميل ÷ ١٠٠. الناتج بالمتر، وبيتحول لسنتيمتر في العرض.</li>
+      <li>منسوب آخر غرفة = منسوب أول غرفة − فرق المنسوب، لأن الخط نازل في اتجاه الجريان.</li>
+      <li>الميل 1:n = ١٠٠ ÷ نسبة الميل. ميل ١٪ = 1:100، وميل ٠٫٥٪ = 1:200.</li>
+      <li>السرعة بمعادلة مانينج: v = (١ ÷ n) × R^(٢/٣) × √S، ونصف القطر الهيدروليكي R = القطر ÷ ٤ للماسورة الممتلئة، وS هو الميل ككسر عشري.</li>
+      <li>التصرف على الامتلاء = مساحة المقطع × السرعة. مساحة المقطع = π × (القطر ÷ ٢)².</li>
+      <li>حد التنظيف الذاتي: السرعة لازم تبقى ٠٫٦ م/ث على الأقل عشان الرواسب ما تترسبش، وما تزيدش عن ٣ م/ث عشان التآكل.</li>
+    </ol>
+    <div class="note">ده حساب تصميم مبدئي لخط واحد. الشبكة الفعلية محتاجة مراجعة مهندس صرف، ومراعاة عدد الوصلات والأكواع، ومناسيب الغرف، والتهوية، وأقصى تصرف في وقت المطر لو الشبكة مشتركة.</div>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الميل في الرسم مش بنفس الزاوية الحقيقية؟</summary><p>لأن ميل ١٪ زاوية أقل من درجة واحدة، ومش هتتشاف في رسم صغير. الرسم بيكبّر الميل رأسيًا للتوضيح، والأرقام هي الحقيقية.</p></details>
+    <details><summary>لو الميل أقل من الحد الأدنى أعمل إيه؟</summary><p>كبّر الميل لو المسافة تسمح، أو كبّر القطر خطوة (القطر الأكبر يقبل ميل أقل)، أو اعمل غرفة تفتيش إضافية تقسّم الخط لمسافتين بميل مناسب.</p></details>
+    <details><summary>سرعة قليلة معناها المشكلة في القطر؟</summary><p>مش بالضرورة. السرعة بتزيد بزيادة الميل وبزيادة القطر. لو الميل عند الحد الأدنى والسرعة لسه أقل من ٠٫٦ م/ث، الحل الغالب زيادة الميل مش زيادة القطر.</p></details>
+    <details><summary>هل أستخدم نفس الميل لكل الخطوط؟</summary><p>لأ. كل خط بياخد ميله حسب قطره وطوله. الأفضل تبدأ من أبعد نقطة وتحسب المناسيب نازلة، عشان ما توصلش لغرفة التفتيش الأخيرة ومنسوبها أعلى من الشبكة العامة.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div><b>Eng Amer Karim</b><br><span class="muted">حاسبة ميول مواسير الصرف — تصميم مبدئي بأرقام مرجعية.</span></div>
+    <div class="muted">
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a> ·
+      <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://www.instagram.com/amer_karim181" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MINSLOPE={110:1.0,160:0.7,200:0.5,250:0.4,315:0.33,400:0.25};
+  var $=function(id){return document.getElementById(id);};
+  function ar(x,dec){
+    dec=dec==null?0:dec;
+    var s=Math.abs(x).toFixed(dec),p=s.split(".");
+    var ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    var out=p[1]?ip+"٫"+p[1]:ip;
+    return (x<0?"-":"")+out.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});
+  }
+  function read(){
+    return {len:+$("len").value||1, dia:+$("dia").value, slope:+$("slope").value,
+      start:+$("start").value||0, mann:+$("mann").value, flow:+$("flow").value||0};
+  }
+  function compute(s){
+    var fr=s.slope/100;
+    var drop=s.len*fr;
+    var end=s.start-drop;
+    var D=s.dia/1000, R=D/4;
+    var v=(1/s.mann)*Math.pow(R,2/3)*Math.sqrt(fr);
+    var A=Math.PI*Math.pow(D/2,2);
+    var Qfull=A*v*1000;
+    var fill=s.flow>0?(s.flow/Qfull*100):100;
+    var minSlope=MINSLOPE[s.dia]||0.5;
+    var ratio=s.slope>0?100/s.slope:0;
+    var state,cls;
+    if(s.slope<minSlope){state="ميل أقل من الحد الأدنى";cls="warn";}
+    else if(v<0.6){state="سرعة قليلة — ترسيب";cls="warn";}
+    else if(v>3){state="سرعة عالية — تآكل";cls="warn";}
+    else {state="سليم";cls="";}
+    return {drop:drop,end:end,v:v,Qfull:Qfull,fill:fill,minSlope:minSlope,ratio:ratio,state:state,cls:cls};
+  }
+  function paint(){
+    var s=read(),r=compute(s);
+    $("lenV").textContent=ar(s.len,1).replace("٫٠","");
+    $("slopeV").textContent=ar(s.slope,2)+"٪";
+    $("startV").textContent=ar(s.start,2);
+    $("flowV").textContent=ar(s.flow,1);
+
+    $("oRatio").innerHTML="1:"+ar(Math.round(r.ratio),0);
+    $("oDrop").innerHTML=ar(r.drop*100,1)+'<span class="u"> سم</span>';
+    $("oEnd").innerHTML=ar(r.end,2)+'<span class="u"> م</span>';
+    $("oV").innerHTML=ar(r.v,2)+'<span class="u"> م/ث</span>';
+    $("oMin").innerHTML=ar(r.minSlope,2)+'<span class="u"> ٪</span>';
+    $("oQ").innerHTML=ar(r.Qfull,1)+'<span class="u"> لتر/ث</span>';
+    $("oFill").innerHTML=ar(Math.min(100,r.fill),0)+'<span class="u"> ٪</span>';
+    $("oState").innerHTML='<span style="font-size:.95rem">'+r.state+'</span>';
+
+    var nb=$("note");
+    if(r.cls==="warn"){
+      nb.className="note warn";
+      if(s.slope<r.minSlope) nb.textContent="الميل "+ar(s.slope,2)+"٪ أقل من الحد الأدنى لقطر "+ar(s.dia,0)+" مم ("+ar(r.minSlope,2)+"٪). ارفع الميل أو كبّر القطر أو اعمل غرفة تفتيش تقسّم الخط.";
+      else if(r.v<0.6) nb.textContent="السرعة "+ar(r.v,2)+" م/ث أقل من ٠٫٦: الرواسب هتتجمّع. ارفع الميل شوية أو صغّر القطر خطوة.";
+      else nb.textContent="السرعة "+ar(r.v,2)+" م/ث أعلى من ٣: الماسورة هتتآكل والصوت هيبقى عالي. قلّل الميل أو كبّر القطر.";
+    } else {
+      nb.className="note";
+      nb.textContent="الخط نازل "+ar(r.drop*100,1)+" سم على "+ar(s.len,1)+" م، والسرعة "+ar(r.v,2)+" م/ث — جوه مدى التنظيف الذاتي، والتصرف على الامتلاء "+ar(r.Qfull,1)+" لتر/ثانية.";
+    }
+
+    var deg=Math.min(12,Math.max(1,Math.atan(s.slope/100)*180/Math.PI*8));
+    $("pw").style.transform="rotate("+(-deg)+"deg)";
+    $("dropLine").style.height=Math.min(46,Math.max(6,r.drop*100*1.4))+"px";
+    $("dropLine").style.right="58px";
+    $("dropLine").style.top=(190)+"px";
+    $("lvlA").textContent="البداية "+ar(s.start,2);
+    $("lvlB").textContent="النهاية "+ar(r.end,2);
+    $("dimTxt").textContent=ar(s.len,1).replace("٫٠","")+" م";
+    var sb=$("sbadge");
+    sb.textContent="1:"+Math.round(r.ratio)+" · "+r.v.toFixed(2)+" م/ث";
+    sb.className=r.cls==="warn"?"sbadge warn":"sbadge";
+    var dur=Math.max(.7,Math.min(3.4,1.6/Math.max(.2,r.v)));
+    var ws=document.querySelectorAll(".pipe .w");
+    for(var i=0;i<ws.length;i++){ws[i].style.animationDuration=dur+"s";}
+
+    window.__mayl={state:s,out:{drop:r.drop,end:r.end,v:r.v,Qfull:r.Qfull,fill:r.fill,minSlope:r.minSlope,ratio:r.ratio,state:r.state}};
+  }
+
+  var PRESETS={
+    flat:{len:12,dia:110,slope:1.5,start:0,mann:0.013,flow:2.5},
+    garden:{len:35,dia:160,slope:0.9,start:0.4,mann:0.013,flow:4},
+    building:{len:20,dia:200,slope:0.6,start:0,mann:0.013,flow:12},
+    long:{len:60,dia:315,slope:0.35,start:1.2,mann:0.015,flow:40}
+  };
+  function applyPreset(k){
+    var p=PRESETS[k];if(!p)return;
+    $("len").value=p.len;$("dia").value=p.dia;$("slope").value=p.slope;
+    $("start").value=p.start;$("mann").value=p.mann;$("flow").value=p.flow;
+    var bs=document.querySelectorAll("#presets button");
+    for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-p")===k);}
+    paint();
+  }
+
+  var ac=null,sndOn=false,lastBeep=0;
+  function beep(freq,dur){
+    if(!sndOn)return;
+    var now=Date.now();if(now-lastBeep<90)return;lastBeep=now;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type="sine";o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06,ac.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.16));
+      o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||0.16)+0.02);
+    }catch(e){}
+  }
+  var btn=$("sndBtn");
+  btn.addEventListener("click",function(){
+    sndOn=!sndOn;
+    btn.setAttribute("aria-pressed",sndOn?"true":"false");
+    btn.textContent="الصوت: "+(sndOn?"شغال":"مقفول");
+    if(sndOn)beep(620,0.18);
+  });
+
+  var ids=["len","dia","slope","start","mann","flow"];
+  for(var i=0;i<ids.length;i++){
+    var el=$(ids[i]);
+    el.addEventListener("input",function(){paint();beep(500,0.07);});
+    el.addEventListener("change",function(){paint();});
+  }
+  var ps=document.querySelectorAll("#presets button");
+  for(var j=0;j<ps.length;j++){
+    ps[j].addEventListener("click",function(){applyPreset(this.getAttribute("data-p"));beep(740,0.2);});
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
