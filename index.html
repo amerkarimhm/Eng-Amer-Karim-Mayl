@@ -64,7 +64,7 @@ h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
 .dim{left:70px;right:70px;top:250px;height:1px;background:repeating-linear-gradient(90deg,#6d8794 0 6px,transparent 6px 11px)}
 .dim b{position:absolute;left:50%;transform:translateX(-50%);top:-20px;font-size:.66rem;color:#a9c1cf;background:rgba(10,20,26,.85);padding:0 6px;border-radius:6px}
 .drop{position:absolute;left:0;top:0;width:1px;background:repeating-linear-gradient(180deg,#f2b544 0 5px,transparent 5px 9px)}
-.lvl{position:absolute;font-size:.6rem;color:#ffd08a;direction:ltr}
+.lvl{position:absolute;font-size:.62rem;color:#ffd08a;direction:ltr;background:rgba(8,18,24,.88);border:1px solid rgba(242,181,68,.35);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .cap{position:absolute;top:12px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5}
 .cap b{display:block;color:#dbe9f1;font-size:.78rem}
 .sbadge{position:absolute;left:12px;bottom:12px;background:rgba(74,168,255,.14);border:1px solid rgba(74,168,255,.45);color:#a9d6ff;
@@ -169,8 +169,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font
           </div>
           <div class="dim"><b id="dimTxt">٢٠ م</b></div>
           <div class="drop" id="dropLine"></div>
-          <div class="lvl" id="lvlA" style="right:58px;top:186px">0.00</div>
-          <div class="lvl" id="lvlB" style="left:58px;top:200px">-0.20</div>
+          <div class="lvl" id="lvlA" style="right:6px;top:150px">0.00</div>
+          <div class="lvl" id="lvlB" style="left:6px;top:186px">-0.20</div>
           <div class="cap"><b>مقطع في الأرض</b>الميل مكبّر في الرسم للتوضيح</div>
           <div class="sbadge" id="sbadge">1:100</div>
         </div>
@@ -233,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font
       <div class="kpi"><div class="k">السرعة</div><div class="v" id="oV">—<span class="u"> م/ث</span></div></div>
       <div class="kpi"><div class="k">الحد الأدنى للميل</div><div class="v" id="oMin">—<span class="u"> ٪</span></div></div>
       <div class="kpi"><div class="k">التصرف على الامتلاء</div><div class="v" id="oQ">—<span class="u"> لتر/ث</span></div></div>
-      <div class="kpi"><div class="k">نسبة الامتلاء</div><div class="v" id="oFill">—<span class="u"> ٪</span></div></div>
+      <div class="kpi"><div class="k">نسبة التصرف للتصرف الكامل</div><div class="v" id="oFill">—<span class="u"> ٪</span></div></div>
       <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
     </div>
     <div class="note" id="note">الحساب على ماسورة مستديرة تتدفق بالجاذبية، ومعادلة مانينج للمواسير الممتلئة، والحد الأدنى للميل من جداول الصرف الشائعة.</div>
@@ -356,8 +356,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font
     $("dropLine").style.height=Math.min(46,Math.max(6,r.drop*100*1.4))+"px";
     $("dropLine").style.right="58px";
     $("dropLine").style.top=(190)+"px";
-    $("lvlA").textContent=ar(s.start,2);
-    $("lvlB").textContent=ar(r.end,2);
+    $("lvlA").textContent="البداية "+ar(s.start,2);
+    $("lvlB").textContent="النهاية "+ar(r.end,2);
     $("dimTxt").textContent=ar(s.len,1).replace("٫٠","")+" م";
     var sb=$("sbadge");
     sb.textContent="1:"+Math.round(r.ratio)+" · "+r.v.toFixed(2)+" م/ث";
